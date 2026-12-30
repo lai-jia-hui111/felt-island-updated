@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" class="intro-active">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>毛毡猫咪岛 · 互动个人空间</title>
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/experience.css">
+</head>
+<body>
+<section id="intro" class="intro" aria-label="毛毡猫咪岛开场">
+ <div class="intro-content">
+  <button id="enterIsland" class="intro-cat" aria-label="进入小岛" aria-describedby="introHint">
+   <img class="intro-preview" src="src/intro-cat.png" alt="" draggable="false">
+  </button>
+  <p id="introHint">进入小岛</p>
+ </div>
+ <button id="skipIntro" class="skip-intro">跳过开场</button>
+ <div id="feltPaw" aria-hidden="true" class="felt-paw">
+  <svg viewBox="0 0 56 56" width="56" height="56">
+   <defs>
+    <filter id="pawTexture" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="9" result="noise"/><feComposite in="noise" in2="SourceGraphic" operator="in" result="grain"/><feBlend in="SourceGraphic" in2="grain" mode="soft-light"/></filter>
+   </defs>
+   <g filter="url(#pawTexture)" fill="#fff2df" stroke="#d7b89f" stroke-width=".8">
+    <ellipse cx="11" cy="21" rx="6" ry="8" transform="rotate(-27 11 21)"/><ellipse cx="22" cy="12" rx="6" ry="8" transform="rotate(-9 22 12)"/><ellipse cx="34" cy="12" rx="6" ry="8" transform="rotate(9 34 12)"/><ellipse cx="45" cy="21" rx="6" ry="8" transform="rotate(27 45 21)"/>
+    <path d="M14 39 Q15 33 22 28 Q28 22 34 28 Q43 34 43 41 Q42 48 34 46 Q28 43 22 46 Q13 49 14 39Z"/>
+   </g>
+   <g fill="#e8a6aa" opacity=".9"><ellipse cx="11" cy="21" rx="3.4" ry="5" transform="rotate(-27 11 21)"/><ellipse cx="22" cy="12" rx="3.4" ry="5"/><ellipse cx="34" cy="12" rx="3.4" ry="5"/><ellipse cx="45" cy="21" rx="3.4" ry="5" transform="rotate(27 45 21)"/><path d="M18 39 Q19 34 25 31 Q28 28 32 31 Q39 35 39 40 Q38 44 32 42 Q28 40 23 43 Q17 44 18 39Z"/></g>
+  </svg>
+ </div>
+</section>
+<div class="app" inert aria-hidden="true">
+<header>
+ <div class="brand">
+  <span class="badge" aria-hidden="true">
+   <svg viewBox="0 0 40 40" width="32" height="32"><path d="M6 19 7 8Q8 5 12 9L17 13Q20 12 23 13L29 8Q33 5 34 10L35 20Q38 34 20 35Q3 34 6 19Z" fill="#f8e6cd" stroke="#b98669" stroke-width="1.3"/><ellipse cx="14" cy="23" rx="2" ry="3" fill="#654434"/><ellipse cx="27" cy="23" rx="2" ry="3" fill="#654434"/><ellipse cx="20.5" cy="26" rx="2.8" ry="1.8" fill="#d7a44a"/></svg>
+  </span>
+  <span><b>我的小岛</b><small>MY FELT ISLAND</small></span>
+ </div>
+ <nav aria-label="个人内容"><button data-panel="gift">新年</button><button data-panel="work">作品集</button><button data-panel="resume">个人简历</button><button data-panel="about">自我介绍</button></nav>
+</header>
+<main id="stage" aria-label="三维毛毡岛">
+ <div class="mobile-intro" aria-hidden="true"><span>欢迎登岛</span><small>拖动探索猫咪的小小世界</small></div>
+ <canvas id="scene" aria-label="拖动旋转毛毡岛，点击小猫查看内容"></canvas>
+ <div id="labels"></div>
+ <div id="fallback" hidden>此设备无法启动 WebGL。请使用支持 WebGL 的浏览器查看岛屿，或通过上方导航查看内容。</div>
+</main>
+<footer>
+ <span class="hint"><span class="star">✦</span> 拖动观察 · 滚轮或双指缩放 · 点击猫咪探索</span>
+ <div class="tools"><button id="soundToggle" aria-expanded="false" aria-controls="soundSettings">♫ 声音</button><button id="reset">重置视角</button><button id="pause" aria-pressed="false">暂停动画</button><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">＋</button></div>
+ <section id="soundSettings" hidden aria-label="声音设置"><b>声音设置</b><label><input type="checkbox" id="soundMaster"> 总声音</label><label><input type="checkbox" id="soundMusic"> 背景音乐</label><label><input type="checkbox" id="soundNature"> 自然环境音</label><label><input type="checkbox" id="soundClick"> 点击音效</label><small id="soundNote" role="status"></small></section>
+</footer>
+</div>
+<dialog id="panel" aria-label="个人内容">
+ <div class="panel-inner"><button id="closePanel" aria-label="返回岛屿">×</button><div id="panelBody"></div></div>
+</dialog>
+<script src="vendor/three.min.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/content.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/intro.js"></script>
+</body>
+</html>
